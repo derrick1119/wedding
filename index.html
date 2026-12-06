@@ -232,6 +232,9 @@ section{margin-top:80px;padding:0 24px;text-align:center}
   border-radius:50% 50% 6px 6px / 16% 16% 6px 6px;
   background:var(--mist);
 }
+/* a landscape photo is shown whole: as wide as the others, shorter, and centred in the row */
+.shot.wide{align-self:center}
+.shot.wide img{aspect-ratio:3/2;border-radius:6px}
 .reel-bar{
   display:flex;
   align-items:center;
@@ -687,8 +690,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--bloom-deep);outline
       <div class="shot"><img src="photos/09.jpg" width="960" height="1440" loading="lazy" decoding="async" alt="초록이 보이는 창 앞에 앉은 신부"></div>
       <div class="shot"><img src="photos/10.jpg" width="960" height="1440" loading="lazy" decoding="async" alt="초록이 보이는 창 앞 소파에 나란히 앉은 두 사람"></div>
       <div class="shot"><img src="photos/11.jpg" width="960" height="1440" loading="lazy" decoding="async" alt="소파에 앉아 창밖을 바라보는 신랑"></div>
-      <div class="shot"><img src="photos/20.jpg" width="960" height="1440" loading="lazy" decoding="async" alt="하얀 드레스 자락 위에 턱을 괴고 눈을 감은 신부"></div>
-      <div class="shot"><img src="photos/21.jpg" width="960" height="1440" loading="lazy" decoding="async" alt="하얀 드레스 자락 위에 턱을 괴고 미소 짓는 신부"></div>
+      <div class="shot wide"><img src="photos/20.jpg" width="1200" height="800" loading="lazy" decoding="async" alt="하얀 드레스 자락 위에 턱을 괴고 눈을 감은 신부"></div>
+      <div class="shot wide"><img src="photos/21.jpg" width="1200" height="800" loading="lazy" decoding="async" alt="하얀 드레스 자락 위에 턱을 괴고 미소 짓는 신부"></div>
             <div class="shot"><img src="photos/13.jpg" width="960" height="1440" loading="lazy" decoding="async" alt="빨간 리본을 머리에 맨 신부"></div>
       <div class="shot"><img src="photos/14.jpg" width="960" height="1440" loading="lazy" decoding="async" alt="빨간 리본을 함께 들고 활짝 웃는 두 사람"></div>
       <div class="shot"><img src="photos/15.jpg" width="960" height="1440" loading="lazy" decoding="async" alt="아치 문 안에서 드레스 자락을 잡고 웃는 신부"></div>
