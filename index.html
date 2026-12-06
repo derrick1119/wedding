@@ -295,7 +295,7 @@ section{margin-top:80px;padding:0 24px;text-align:center}
   gap:8px;
   margin-top:16px;
 }
-.actions a,.actions button{
+.actions a{
   display:grid;
   place-items:center;
   min-height:46px;
@@ -310,9 +310,7 @@ section{margin-top:80px;padding:0 24px;text-align:center}
   -webkit-tap-highlight-color:transparent;
   transition:background-color .15s,color .15s;
 }
-.actions button{grid-column:1/-1;background:transparent;color:var(--deep)}
 .actions a:hover,.actions a:active{background:var(--ink);border-color:var(--ink)}
-.actions button:hover,.actions button:active{background:var(--mist)}
 a:focus-visible,button:focus-visible{outline:2px solid var(--bloom-deep);outline-offset:2px}
 
 .guide{
@@ -601,7 +599,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--bloom-deep);outline
 }
 @media (prefers-reduced-motion:reduce){
   .arch-clip img,.map .route{animation:none}
-  .toast,.actions a,.actions button,.music,.fold summary svg{transition:none}
+  .toast,.actions a,.music,.fold summary svg{transition:none}
   .music .bars i{animation:none}
   .gate.leaving,.gate.leaving .gate-letter{transition:none}
   .lettering .pen path{animation:none;stroke-dashoffset:0!important}
@@ -779,7 +777,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--bloom-deep);outline
       <a href="https://map.naver.com/p/search/%EB%8D%94%EB%B0%94%EC%8B%A4%EB%A6%AC%EC%9B%80" target="_blank" rel="noopener">네이버 지도</a>
       <a href="https://map.kakao.com/link/search/%EB%8D%94%EB%B0%94%EC%8B%A4%EB%A6%AC%EC%9B%80" target="_blank" rel="noopener">카카오맵</a>
       <a href="tmap://search?name=%EB%8D%94%EB%B0%94%EC%8B%A4%EB%A6%AC%EC%9B%80" target="_blank" rel="noopener" id="tmap-link">T맵</a>
-      <button type="button" id="copy-address">주소 복사</button>
     </div>
 
     <dl class="guide card">
@@ -853,7 +850,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--bloom-deep);outline
 <script>
 (function () {
   var WEDDING_DAY = '2027-02-28';
-  var ROAD_ADDRESS = '경기도 성남시 분당구 양현로 322';
 
   /* D-day, counted in calendar days in Korea time */
   function seoulToday() {
@@ -967,7 +963,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--bloom-deep);outline
   }
   warm();
 
-  /* Copy the road address */
+  /* A short message at the foot of the screen, and copying text for the account numbers */
   var toastEl = document.getElementById('toast');
   var toastTimer;
   function toast(message) {
@@ -1002,9 +998,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--bloom-deep);outline
       fallback();
     }
   }
-  document.getElementById('copy-address').addEventListener('click', function () {
-    copyText(ROAD_ADDRESS, '주소를 복사했습니다', '복사하지 못했습니다. 아래 주소를 길게 눌러 복사해 주세요');
-  });
 
   /* Copy an account number: each row's button carries it in data-copy (empty until the number is known) */
   document.getElementById('gift').addEventListener('click', function (e) {
@@ -1104,7 +1097,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--bloom-deep);outline
      If the page is still in front a moment later, the app did not open. */
   document.getElementById('tmap-link').addEventListener('click', function () {
     setTimeout(function () {
-      if (!document.hidden) toast('T맵이 열리지 않으면 주소를 복사해 T맵에서 검색해 주세요');
+      if (!document.hidden) toast('T맵이 열리지 않으면 T맵에서 더 바실리움을 검색해 주세요');
     }, 1500);
   });
 })();
