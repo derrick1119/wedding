@@ -1059,13 +1059,22 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--bloom-deep);outline
       arriving.forEach(function (el) { el.classList.add('in'); });
       return;
     }
+    var guide = document.querySelector('.guide');
+    var gift = document.querySelectorAll('.gift > .reveal');
     watcher = new IntersectionObserver(function (entries) {
       var together = 0;
+      function arrive(el) {
+        if (el.classList.contains('in')) return;
+        el.style.transitionDelay = (together++ * 110) + 'ms';
+        el.classList.add('in');
+        watcher.unobserve(el);
+      }
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
-        entry.target.style.transitionDelay = (together++ * 110) + 'ms';
-        entry.target.classList.add('in');
-        watcher.unobserve(entry.target);
+        arrive(entry.target);
+        /* The gift section arrives with the directions above it. Left to arrive on its
+           own it stays blank until well onto the screen, and the page seems to end there. */
+        if (entry.target === guide) for (var g = 0; g < gift.length; g++) arrive(gift[g]);
       });
     }, { rootMargin: '0px 0px -8% 0px' });
     arriving.forEach(function (el) { if (!el.classList.contains('in')) watcher.observe(el); });
