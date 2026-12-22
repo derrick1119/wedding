@@ -350,6 +350,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--bloom-deep);outline
   color:var(--bloom-deep);
 }
 .lines{display:flex;flex-direction:column;gap:6px}
+.steps + .lines{margin-top:12px}
 .lines li{display:grid;grid-template-columns:116px 1fr;column-gap:8px}
 .lines span{color:var(--ink-soft);white-space:nowrap}
 .lines b{font-weight:700;font-variant-numeric:tabular-nums}
@@ -788,12 +789,14 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--bloom-deep);outline
           <li>4번 출구 정면 홈플러스(CGV) 앞에서 좌회전</li>
           <li>성남종합버스터미널 지나 200m</li>
           <li>KT분당센터 뒤편</li>
-        </ol></dd></div>
+        </ol>
+        <ul class="lines">
+          <li><span>고속철도 수서역</span><b>수인분당선</b> <small>(야탑역까지 환승 없이 다섯 정거장)</small></li>
+        </ul></dd></div>
       <div><dt>버스</dt><dd>
         <ul class="lines">
           <li><span>강남역 5출구</span><b>1005, 9408</b></li>
           <li><span>서울역</span><b>9300</b></li>
-          <li><span>고속철도 수서역</span><b>5600</b> <small>(신촌동앞 환승 9408)</small></li>
         </ul></dd></div>
       <div><dt>셔틀</dt><dd>야탑역 4번 출구 택시 승강장 앞 (15분 간격)</dd></div>
       <div><dt>주차</dt><dd>본 건물 주차장 600대 / 2시간 무료</dd></div>
